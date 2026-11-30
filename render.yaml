@@ -10,5 +10,3 @@ services:
     envVars:
       - key: OPENAI_API_KEY
         sync: false
-      - key: DEMO_ACCESS_CODE
-        generateValue: true

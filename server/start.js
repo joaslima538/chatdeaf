@@ -1,4 +1,3 @@
-import { timingSafeEqual } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -6,16 +5,15 @@ import { basename, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chatMiddleware } from './chat.js';
 
-const { OPENAI_API_KEY, OPENAI_MODEL, DEMO_ACCESS_CODE, PORT = '10000' } = process.env;
-if (!OPENAI_API_KEY || !DEMO_ACCESS_CODE) {
-  console.error('Configure OPENAI_API_KEY e DEMO_ACCESS_CODE antes de iniciar.');
+const { OPENAI_API_KEY, OPENAI_MODEL, PORT = '10000' } = process.env;
+if (!OPENAI_API_KEY) {
+  console.error('Configure OPENAI_API_KEY antes de iniciar.');
   process.exit(1);
 }
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 await stat(join(root, 'index.html'));
 const chat = chatMiddleware({ apiKey: OPENAI_API_KEY, model: OPENAI_MODEL || 'gpt-4.1-mini' });
-const credentials = Buffer.from('Basic ' + Buffer.from('demo:' + DEMO_ACCESS_CODE).toString('base64'));
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -29,13 +27,6 @@ const server = createServer(async (req, res) => {
   if (req.url === '/healthz' && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('OK');
-  }
-
-  const supplied = Buffer.from(req.headers.authorization || '');
-  if (supplied.length !== credentials.length || !timingSafeEqual(supplied, credentials)) {
-    if (req.url !== '/api/chat') res.setHeader('WWW-Authenticate', 'Basic realm="ChatDeaf.ia"');
-    res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ error: 'Acesso à demonstração necessário.' }));
   }
 
   if (req.url === '/api/chat') return chat(req, res, () => {});

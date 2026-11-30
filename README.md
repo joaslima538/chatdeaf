@@ -30,4 +30,4 @@ O servidor local envia até 12 mensagens recentes de texto à API para manter o 
 
 Crie um **Blueprint** no Render e selecione o repositório `joaslima538/chatdeaf`, na branch `main`. O arquivo `render.yaml` define um serviço Web no plano gratuito, com compilação, inicialização e verificação em `/healthz`. Quando solicitado, informe a chave no campo secreto `OPENAI_API_KEY` do Render.
 
-O serviço protege a demonstração e a rota de IA com acesso compartilhado para apresentação. O navegador pede o usuário `demo` e o valor de `DEMO_ACCESS_CODE`, gerado pelo Render e disponível na aba **Environment** do serviço. Compartilhe o código apenas com quem deve acessar a demonstração. Contas, assinaturas e painel continuam simulados.
+A demonstração abre diretamente pela URL do serviço. A chave da OpenAI fica no servidor. Contas, assinaturas e painel continuam simulados.
