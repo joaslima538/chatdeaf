@@ -18,7 +18,8 @@ const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.webp': 'image/webp'
 };
 
 const server = createServer(async (req, res) => {
@@ -35,7 +36,7 @@ const server = createServer(async (req, res) => {
   const entry = pathname === '/' ? 'index.html'
     : ['/chat', '/chat/', '/chat/index.html'].includes(pathname) ? 'chat/index.html'
     : null;
-  const asset = /^\/assets\/[\w.-]+\.(?:js|css|woff2)$/.test(pathname);
+  const asset = /^\/assets\/[\w.-]+\.(?:js|css|woff2|webp)$/.test(pathname);
   if (['GET', 'HEAD'].includes(req.method) && (entry || asset)) {
     const file = join(root, asset ? 'assets' : '', entry || basename(pathname));
     const info = await stat(file).catch(() => null);

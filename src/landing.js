@@ -34,3 +34,15 @@ scenarios.forEach(button => button.addEventListener('click', () => {
     document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
   });
 }));
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      if (!reducedMotion.matches) entry.target.classList.add('reveal-in');
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('[data-reveal]').forEach(section => observer.observe(section));
+}
