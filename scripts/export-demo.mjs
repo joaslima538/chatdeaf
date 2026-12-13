@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 
 const directory = resolve(import.meta.dirname, '../dist');
 const read = file => readFileSync(resolve(directory, file.replace(/^\//, '')));
-const html = read('index.html').toString()
+const isLanding = process.argv.includes('--landing');
+const html = read(isLanding ? 'index.html' : 'chat/index.html').toString()
   .replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/, (_, file) =>
     '<script type="module">' + read(file).toString().replace(/<\/script/gi, '<\\/script') + '</script>')
   .replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/, (_, file) => {
@@ -11,4 +12,7 @@ const html = read('index.html').toString()
       'url(data:font/woff2;base64,' + read(font).toString('base64') + ')');
     return '<style>' + css + '</style>';
   });
-writeFileSync(process.argv[2] || resolve(directory, 'ChatDeaf.html'), html);
+const output = process.argv.slice(2).find(arg => arg !== '--landing');
+const portable = isLanding ? html.replaceAll('href="/chat/"', 'href="ChatDeaf.html"')
+  .replaceAll('href="/"', 'href="#conteudo"') : html;
+writeFileSync(output || resolve(directory, isLanding ? 'ChatDeaf-lancamento.html' : 'ChatDeaf.html'), portable);

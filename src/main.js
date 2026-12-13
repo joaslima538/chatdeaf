@@ -1,10 +1,9 @@
 import './style.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/dm-sans';
-import { Accessibility, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, Check, ChevronsUpDown, CircleHelp, Copy, Crown, Eye, EyeOff, FilePenLine, GraduationCap, HandHeart, House, Info, Layers, Lightbulb, Menu, MessageCircle, MessageSquareText, MessagesSquare, PanelsTopLeft, Paperclip, Pencil, Plus, Search, Sparkles, Trash2, UserRound, X, LayoutDashboard } from 'lucide-static';
+import { ArrowRight, ArrowUp, ArrowUpRight, BookOpen, Check, ChevronsUpDown, CircleHelp, Copy, Crown, Eye, EyeOff, FilePenLine, GraduationCap, HandHeart, Info, Layers, Lightbulb, Menu, MessageCircle, MessageSquareText, MessagesSquare, Paperclip, Pencil, Plus, Search, Trash2, UserRound, X, LayoutDashboard } from 'lucide-static';
 
 const icons = {
-  'accessibility': Accessibility,
   'arrow-right': ArrowRight,
   'arrow-up': ArrowUp,
   'arrow-up-right': ArrowUpRight,
@@ -19,7 +18,6 @@ const icons = {
   'file-pen-line': FilePenLine,
   'graduation-cap': GraduationCap,
   'hand-heart': HandHeart,
-  'house': House,
   'info': Info,
   'layers': Layers,
   'lightbulb': Lightbulb,
@@ -27,12 +25,10 @@ const icons = {
   'message-circle': MessageCircle,
   'message-square-text': MessageSquareText,
   'messages-square': MessagesSquare,
-  'panels-top-left': PanelsTopLeft,
   'paperclip': Paperclip,
   'pencil': Pencil,
   'plus': Plus,
   'search': Search,
-  'sparkles': Sparkles,
   'trash-2': Trash2,
   'user-round': UserRound,
   'x': X,
@@ -83,35 +79,40 @@ const toast = message => {
   toast.timer = setTimeout(() => node.classList.remove('visible'), 3000);
 };
 function brand() {
-  return '<span class="brand-mark">' + icon('hand-heart') + '</span><span>ChatDeaf<span class="brand-ia">.ia</span><small>Seu jeito de conversar</small></span>';
+  return '<span class="brand-mark">' + icon('hand-heart') + '</span><span>ChatDeaf<span class="brand-ia">.ia</span></span>';
 }
 function nav(id, name, symbol) {
   return '<button class="nav-item ' + (page === id ? 'selected' : '') + '" data-page="' + id + '"' + (page === id ? ' aria-current="page"' : '') + '>' + icon(symbol) + name + '</button>';
 }
 function sidebar() {
-  return '<aside class="sidebar ' + (menu ? 'open' : '') + '"><button class="brand" data-page="home" aria-label="ChatDeaf.ia, início">' + brand() +
-    '</button><button class="new" data-action="new">' + icon('plus') + ' Nova conversa</button><nav aria-label="Menu principal"><p class="nav-label">ESPAÇO DE TRABALHO</p>' +
-    nav('home','Início','house') + nav('history','Minhas conversas','messages-square') + nav('writing','Português e escrita','book-open') + nav('research','Pesquisa e estudos','graduation-cap') +
-    '<p class="nav-label explore">CONHEÇA</p>' + nav('plans','Planos','layers') + nav('about','Sobre o ChatDeaf','info') + nav('admin','Painel demonstrativo','layout-dashboard') +
-    '</nav><div class="sidebar-bottom"><button class="account-link" data-action="account"><span class="avatar">' + (profile ? escape(profile.name.charAt(0).toUpperCase()) : icon('user-round')) + '</span><span><strong>' +
-    escape(profile?.name || 'Visitante') + '</strong><small>' + (profile ? 'Meu perfil' : 'Acesse sua conta') + '</small></span>' + icon('chevrons-up-down') + '</button></div></aside>';
-}
-function rail() {
-  return '<aside class="rail" aria-label="Conta e planos"><section class="panel account-panel"><span class="tile blue">' + icon('user-round') + '</span><h2>' +
-    (profile ? 'Sua conta' : 'Acesse sua conta') + '</h2><p>' + (profile ? 'Gerencie seu perfil e sua assinatura.' : 'Entre para continuar suas conversas e guardar seu histórico.') + '</p>' +
-    '<button class="primary wide" data-action="account">' + (profile ? 'Meu perfil' : 'Entrar na conta') + icon('arrow-right') + '</button>' +
-    (profile ? '' : '<button class="text-button wide" data-action="register">Criar conta</button>') +
-    '</section><section class="panel plan-panel"><span class="tile violet">' + icon('layers') + '</span><h2>Conheça os planos</h2><p>Escolha como quer usar o ChatDeaf.ia.</p><div class="plan-mini"><button data-page="plans">' + icon('layers') + ' Gratuito</button><button class="premium-mini" data-page="plans">' + icon('crown') + ' Premium</button></div><button class="outline wide" data-page="plans">Comparar planos ' + icon('arrow-right') + '</button></section>' +
-    '<div class="rail-note">' + icon('accessibility') + '<p>Feito com foco na acessibilidade da comunidade surda brasileira.</p></div></aside>';
-}
-function hero() {
-  return '<section class="hero"><div class="hero-copy"><div class="hero-kicker">' + icon('sparkles') + ' ASSISTENTE DE IA ACESSÍVEL</div><h1>Olá! Como posso<br class="desktop-break"> ajudar você hoje?</h1><p>Escreva do seu jeito. Vamos organizar suas ideias juntos.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="hero-chat">' + icon('hand-heart') + '</div><span class="art-spark">' + icon('sparkles') + '</span><span class="art-dot"></span></div></section>';
+  const recent = threads.slice(0, 8).map(thread =>
+    '<button class="nav-item recent-item' + (page === 'chat' && active === thread.id ? ' selected" aria-current="page' : '') +
+    '" data-thread="' + thread.id + '">' + icon('message-circle') + '<span>' + escape(thread.title) + '</span></button>').join('');
+  const selectedResource = ['writing','research','plans','about','admin'].includes(page);
+  return '<aside class="sidebar ' + (menu ? 'open' : '') + '" id="sidebar"><button class="brand" data-page="home" aria-label="ChatDeaf.ia, início">' + brand() +
+    '</button><button class="new" data-action="new">' + icon('plus') + ' Nova conversa</button><nav aria-label="Histórico">' +
+    nav('history','Minhas conversas','messages-square') +
+    (recent ? '<p class="nav-label">Recentes</p>' + recent : '') +
+    '</nav><div class="sidebar-bottom"><details class="resources-menu"' + (selectedResource ? ' open' : '') +
+    '><summary>' + icon('layers') + ' Recursos ' + icon('chevrons-up-down') + '</summary>' +
+    nav('writing','Português e escrita','book-open') + nav('research','Pesquisa e estudos','graduation-cap') +
+    nav('plans','Planos','crown') + nav('about','Sobre o ChatDeaf','info') + nav('admin','Painel demonstrativo','layout-dashboard') +
+    '</details><button class="account-link" data-action="account"><span class="avatar">' +
+    (profile ? escape(profile.name.charAt(0).toUpperCase()) : icon('user-round')) + '</span><span><strong>' +
+    escape(profile?.name || 'Visitante') + '</strong><small>' + (profile ? 'Meu perfil' : 'Acesse sua conta') + '</small></span>' +
+    icon('chevrons-up-down') + '</button></div></aside>';
 }
 function toolCard(tool) {
   return '<button class="tool-card" data-tool="' + tool.id + '"><span class="tile ' + tool.color + '">' + icon(tool.icon) + '</span><span class="tool-arrow">' + icon('arrow-up-right') + '</span><strong>' + tool.title + '</strong><small>' + tool.description + '</small></button>';
 }
 function home() {
-  return hero() + '<section class="quick"><h2>Comece por aqui</h2><div class="tools">' + tools.map(toolCard).join('') + '</div></section><section class="quick examples-home"><h2>Experimente com um exemplo</h2><div class="example-chips">' + examples.map(([,label], index) => '<button class="outline" data-example="' + index + '">' + icon('message-square-text') + ' ' + label + '</button>').join('') + '<button class="outline" data-action="sample-file">' + icon('paperclip') + ' Resumir PDF de exemplo</button></div></section>';
+  return '<section class="welcome"><span class="welcome-mark">' + icon('hand-heart') +
+    '</span><h1>Como posso ajudar hoje?</h1><p>Escreva do seu jeito.</p></section>';
+}
+function suggestions() {
+  return '<div class="suggestions" aria-label="Sugestões para começar">' +
+    examples.map(([kind,label], index) => '<button class="suggestion" data-example="' + index + '">' +
+      icon(tools.find(tool => tool.id === kind).icon) + ' ' + label + '</button>').join('') + '</div>';
 }
 function composer() {
   return '<div class="composer-area"><form id="composer"><div class="composer-meta">' +
@@ -124,7 +125,7 @@ function composer() {
 }
 function conversation() {
   const thread = current();
-  return '<div class="thread-heading"><div><span class="section-kicker">CONVERSA</span><h1>' + escape(thread.title) + '</h1></div><button class="outline" data-rename="' + thread.id + '">' + icon('pencil') + ' Renomear</button></div><section class="messages" aria-label="Mensagens">' +
+  return '<div class="thread-heading"><h1>' + escape(thread.title) + '</h1><button class="icon-button" aria-label="Renomear conversa" title="Renomear conversa" data-rename="' + thread.id + '">' + icon('pencil') + '</button></div><section class="messages" aria-label="Mensagens">' +
     thread.messages.map((message, index) => '<article class="message ' + message.role + '">' +
       (message.role === 'assistant' ? '<span class="message-logo">' + icon('hand-heart') + '</span>' : '') + '<div><strong>' + (message.role === 'assistant' ? 'ChatDeaf.ia' : 'Você') + '</strong><p>' + escape(message.text) + '</p>' +
       (message.file ? '<small class="file-label">' + icon('paperclip') + ' ' + escape(message.file) + '</small>' : '') +
@@ -156,15 +157,22 @@ function section() {
     const writing = page === 'writing';
     return heading(writing ? 'Português e escrita' : 'Pesquisa e estudos', writing ? 'Organize uma mensagem, revise um texto ou entenda uma expressão.' : 'Entenda um assunto e organize as próximas etapas do seu estudo.') +
       '<div class="tools section-tools">' + tools.filter(tool => writing ? tool.id !== 'research' : tool.id !== 'writing').map(toolCard).join('') + '</div><section class="panel example-panel"><h2>Experimente um exemplo</h2>' +
-      examples.map(([kind,label], index) => (writing ? kind !== 'research' : kind !== 'writing') ? '<button class="example" data-example="' + index + '">' + icon('message-square-text') + ' ' + label + ' ' + icon('arrow-up-right') + '</button>' : '').join('') + '</section>';
+      examples.map(([kind,label], index) => (writing ? kind !== 'research' : kind !== 'writing') ? '<button class="example" data-example="' + index + '">' + icon('message-square-text') + ' ' + label + ' ' + icon('arrow-up-right') + '</button>' : '').join('') + (writing ? '' : '<button class="example" data-action="sample-file">' + icon('paperclip') + ' Resumir PDF de exemplo</button>') + '</section>';
   }
   return home();
 }
 const titles = {home:'Início',chat:'Conversa',history:'Minhas conversas',writing:'Português e escrita',research:'Pesquisa e estudos',plans:'Planos',about:'Sobre',admin:'Painel demonstrativo'};
 function render(restoreFocus = false) {
   const hasComposer = ['home','chat','writing','research'].includes(page);
+  const mobileMenu = '<button class="icon-button menu-toggle" data-action="menu" aria-label="' +
+    (menu ? 'Fechar menu' : 'Abrir menu') + '" aria-controls="sidebar" aria-expanded="' + menu + '">' + icon('menu') + '</button>';
   app.innerHTML = sidebar() + (menu ? '<button class="menu-overlay" data-action="menu" aria-label="Fechar menu"></button>' : '') +
-    '<div class="workspace"><header class="topbar"><div><button class="icon-button menu-toggle" data-action="menu" aria-label="Abrir menu" aria-expanded="' + menu + '">' + icon('menu') + '</button><span class="crumb">' + icon('panels-top-left') + ' <span>' + titles[page] + '</span></span></div><div><span class="demo-indicator"><span></span> Protótipo</span><button class="icon-button help" data-action="help" aria-label="Ajuda" title="Ajuda">' + icon('circle-help') + '</button></div></header><div class="layout"><main id="main" class="' + (hasComposer ? 'with-composer' : '') + '"><div class="main-content">' + section() + '</div>' + (hasComposer ? composer() : '') + '</main>' + rail() + '</div></div>';
+    '<div class="workspace"><header class="topbar"><div>' + mobileMenu + '<span class="crumb">' +
+    (page === 'home' || page === 'chat' ? 'ChatDeaf<span class="brand-ia">.ia</span>' : titles[page]) +
+    '</span></div><button class="icon-button help" data-action="help" aria-label="Ajuda" title="Ajuda">' + icon('circle-help') + '</button></header>' +
+    '<div class="layout"><main id="main" class="' + (hasComposer ? 'with-composer' : '') + (page === 'home' ? ' start-screen' : '') +
+    '"><div class="main-content">' + section() + '</div>' + (hasComposer ? composer() : '') +
+    (page === 'home' ? suggestions() : '') + '</main></div></div>';
   if (restoreFocus) {
     const input = document.querySelector('#message');
     input?.focus();

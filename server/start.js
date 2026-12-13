@@ -32,14 +32,16 @@ const server = createServer(async (req, res) => {
   if (req.url === '/api/chat') return chat(req, res, () => {});
 
   const pathname = req.url.split('?')[0];
-  const name = pathname === '/' ? 'index.html' : basename(pathname);
+  const entry = pathname === '/' ? 'index.html'
+    : ['/chat', '/chat/', '/chat/index.html'].includes(pathname) ? 'chat/index.html'
+    : null;
   const asset = /^\/assets\/[\w.-]+\.(?:js|css|woff2)$/.test(pathname);
-  if (['GET', 'HEAD'].includes(req.method) && (pathname === '/' || asset)) {
-    const file = join(root, asset ? 'assets' : '', name);
+  if (['GET', 'HEAD'].includes(req.method) && (entry || asset)) {
+    const file = join(root, asset ? 'assets' : '', entry || basename(pathname));
     const info = await stat(file).catch(() => null);
     if (info?.isFile()) {
       res.writeHead(200, {
-        'Content-Type': mime[extname(name)],
+        'Content-Type': mime[extname(file)],
         'Content-Length': info.size,
         'Cache-Control': asset ? 'public, max-age=31536000, immutable' : 'no-store'
       });
