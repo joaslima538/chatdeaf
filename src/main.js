@@ -493,4 +493,7 @@ document.addEventListener('submit', async event => {
     }
   }
 });
+const exampleId = new URLSearchParams(location.hash.slice(1)).get('exemplo');
+const initialExample = examples.find(([kind]) => kind === exampleId);
+if (initialExample) [mode, , draft] = initialExample;
 render();

@@ -25,3 +25,12 @@ function updateCountdown() {
 }
 
 if (updateCountdown()) interval = setInterval(updateCountdown, 1000);
+
+const scenarios = [...document.querySelectorAll('[data-scenario]')];
+scenarios.forEach(button => button.addEventListener('click', () => {
+  scenarios.forEach(option => {
+    const selected = option === button;
+    option.setAttribute('aria-pressed', String(selected));
+    document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+  });
+}));

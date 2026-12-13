@@ -13,6 +13,6 @@ const html = read(isLanding ? 'index.html' : 'chat/index.html').toString()
     return '<style>' + css + '</style>';
   });
 const output = process.argv.slice(2).find(arg => arg !== '--landing');
-const portable = isLanding ? html.replaceAll('href="/chat/"', 'href="ChatDeaf.html"')
+const portable = isLanding ? html.replaceAll('href="/chat/', 'href="ChatDeaf.html')
   .replaceAll('href="/"', 'href="#conteudo"') : html;
 writeFileSync(output || resolve(directory, isLanding ? 'ChatDeaf-lancamento.html' : 'ChatDeaf.html'), portable);
