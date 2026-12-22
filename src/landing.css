@@ -219,16 +219,37 @@ dialog a:hover { background: #e5efff; }
   bottom: -4%;
   width: 100%;
   height: 74%;
-  transform-origin: 50% 95%;
 }
+#motion {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffffbd;
+  color: #063378;
+  background: #ffffffa8;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 16px #0c47bf2b;
+}
+#motion svg { width: 20px; }
+#motion:hover { background: white; }
+#motion:not(.paused) .play, #motion.paused .pause { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .waves canvas { animation: drift 9s ease-in-out infinite alternate; }
-  .waves canvas:nth-child(2) { animation-duration: 6s; animation-direction: alternate-reverse; }
-  .waves canvas:nth-child(3) { animation-duration: 5s; }
-  @keyframes drift {
-    from { transform: scale(1.01, .96) skewY(-1deg); }
-    to { transform: scale(1.07, 1.05) skewY(1deg); }
+  .actions .primary {
+    background: linear-gradient(110deg, #0026fa 20%, #105cff 50%, #0520eb 80%);
+    background-size: 200% 100%;
+    transition: background-position .5s, transform .2s, box-shadow .3s;
   }
+  .actions .primary:is(:hover, :focus-visible) {
+    background-position: 100% 50%;
+    box-shadow: 0 1.3rem 3rem #174dff59;
+  }
+  #share svg { transition: transform .35s; }
+  #share:hover svg { transform: rotate(-12deg); }
 }
 @media (max-width: 760px) {
   :root { font-size: clamp(5px, 1.32vw, 8px); }
