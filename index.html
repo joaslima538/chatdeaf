@@ -2,118 +2,70 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101e3e">
-  <meta name="description" content="Conheça o ChatDeaf.ia, um assistente de IA para escrever, entender informações e estudar em português. Lançamento em 11 de janeiro de 2027.">
-  <title>ChatDeaf.ia — Seu jeito de conversar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff6ff">
+  <meta name="description" content="ChatDeaf.ia, um assistente de IA pensado para a comunidade surda brasileira. Lançamento em 11 de janeiro de 2027, à meia-noite de Brasília.">
+  <title>ChatDeaf.ia | 11 de janeiro de 2027</title>
   <link rel="stylesheet" href="/src/landing.css">
+  <script type="module" src="/src/landing.js"></script>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="/" aria-label="ChatDeaf.ia, início"><span class="mark" aria-hidden="true"><svg class="lucide lucide-hand-heart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /> <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /> <path d="m2 15 6 6" /> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /> </svg></span>ChatDeaf<span>.ia</span></a>
-      <nav aria-label="Navegação principal"><a href="#recursos">Recursos</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
-      <a class="button header-cta" href="/chat/" data-chat-link>Experimentar <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-    </div>
-  </header>
+  <div class="waves" aria-hidden="true">
+    <canvas></canvas><canvas></canvas><canvas></canvas>
+  </div>
   <main id="conteudo">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> <span data-launch-label>Lançamento <time datetime="2027-01-11">11 de janeiro de 2027</time></span></p>
-        <h1 id="hero-title">Escreva do<br>seu <em>jeito.</em></h1>
-        <p class="intro">Um assistente em português para escrever com mais clareza, entender informações e estudar no seu ritmo. Pensado para a comunidade surda brasileira.</p>
-        <a class="button primary" href="/chat/" data-chat-link>Experimentar o chat <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-      </div>
-      <figure class="showcase" aria-label="Exemplo de conversa sobre escrita">
-        <div class="conversation">
-          <div class="conversation-head"><span class="mark" aria-hidden="true"><svg class="lucide lucide-hand-heart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /> <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /> <path d="m2 15 6 6" /> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /> </svg></span><strong>ChatDeaf.ia</strong><span class="sample">Exemplo</span></div>
-          <div class="conversation-body">
-            <p class="bubble user"><span>Você</span>oi prof vou chegar atrasado posso entrar depois?</p>
-            <div class="answer"><span class="reply-mark" aria-hidden="true">✦</span><p><strong>ChatDeaf.ia</strong><br>Oi, professor! Vou chegar atrasado. Posso entrar na sala depois?</p></div>
-          </div>
-        </div>
-      </figure>
-    </section>
-    <section class="shell launch" id="lancamento" aria-labelledby="launch-title">
-      <div class="launch-copy"><span class="launch-icon"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg></span><div><p class="section-label">11 DE JANEIRO DE 2027</p><h2 id="launch-title">Contagem para o lançamento</h2><p id="launch-zone">Horário de Brasília</p></div></div>
-      <dl class="timer" aria-label="Tempo até o lançamento" data-countdown>
-        <div><dt>Dias</dt><dd data-unit="days">–</dd></div>
-        <div><dt>Horas</dt><dd data-unit="hours">–</dd></div>
-        <div><dt>Minutos</dt><dd data-unit="minutes">–</dd></div>
-        <div><dt>Segundos</dt><dd data-unit="seconds">–</dd></div>
-      </dl>
-    </section>
-    <section class="shell section" id="recursos" aria-labelledby="features-title">
-      <p class="section-label">RECURSOS</p><h2 id="features-title">Do recado rápido ao estudo.</h2><p class="section-intro">Peça ajuda para escrever uma mensagem, entender uma expressão ou organizar uma pesquisa. Você pode ajustar a resposta na mesma conversa.</p>
-      <div class="features" data-reveal>
-        <article><span class="feature-icon" aria-hidden="true"><svg class="lucide lucide-file-pen-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /> </svg></span><h3>Revisar mensagens</h3><p>Revise uma mensagem e preserve o seu tom. Se precisar, peça uma versão mais formal.</p></article>
-        <article><span class="feature-icon" aria-hidden="true"><svg class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><h3>Entender expressões</h3><p>Peça uma explicação em português simples e veja exemplos para entender uma expressão ou um conceito.</p></article>
-        <article><span class="feature-icon" aria-hidden="true"><svg class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg></span><h3>Organizar os estudos</h3><p>Separe um tema em etapas, prepare perguntas e monte um roteiro para começar.</p></article>
-      </div>
-    </section>
-    <section class="shell walkthrough" id="como-funciona" aria-labelledby="walkthrough-title">
-      <div class="walkthrough-copy">
-        <p class="section-label">COMO FUNCIONA</p>
-        <h2 id="walkthrough-title">Veja o que você pode perguntar.</h2>
-        <p class="section-intro">Escolha uma situação do dia a dia para ver um exemplo. Você também pode abrir o chat com a pergunta pronta para editar.</p>
-        <div class="scenario-switch" role="group" aria-label="Escolher exemplo">
-          <button type="button" data-scenario="writing" aria-controls="scenario-writing" aria-pressed="true"><svg aria-hidden="true" class="lucide lucide-file-pen-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /> </svg> Revisar mensagem</button>
-          <button type="button" data-scenario="understand" aria-controls="scenario-understand" aria-pressed="false"><svg aria-hidden="true" class="lucide lucide-lightbulb" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg> Entender expressão</button>
-          <button type="button" data-scenario="research" aria-controls="scenario-research" aria-pressed="false"><svg aria-hidden="true" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg> Planejar estudos</button>
-        </div>
-      </div>
-      <div class="scenario-card"><div class="scenario-toolbar"><svg aria-hidden="true" class="lucide lucide-messages-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg> <span>Exemplo de conversa</span></div>
-        <article id="scenario-writing">
-          <p class="scenario-question"><strong>Você</strong>Revise esta mensagem: oi professora amanhã não vou aula tenho consulta pode mandar atividade</p>
-          <p class="scenario-answer"><strong>ChatDeaf.ia</strong>Oi, professora! Amanhã não vou conseguir ir à aula porque tenho uma consulta. Você pode me mandar a atividade?</p>
-          <a href="/chat/#exemplo=writing">Experimentar este exemplo <span aria-hidden="true">→</span></a>
-        </article>
-        <article id="scenario-understand" hidden>
-          <p class="scenario-question"><strong>Você</strong>Explique em português simples o que significa “dar um jeito”.</p>
-          <p class="scenario-answer"><strong>ChatDeaf.ia</strong>Significa encontrar uma solução. Se meu computador quebrou e eu digo “vou dar um jeito de entregar o trabalho”, posso resolver a situação usando outro computador.</p>
-          <a href="/chat/#exemplo=understand">Experimentar este exemplo <span aria-hidden="true">→</span></a>
-        </article>
-        <article id="scenario-research" hidden>
-          <p class="scenario-question"><strong>Você</strong>Ajude a planejar uma pesquisa sobre a história da Libras no Brasil.</p>
-          <p class="scenario-answer"><strong>ChatDeaf.ia</strong>Comece pela história da educação de surdos no Brasil. Depois, leia a Lei nº 10.436/2002 e veja como o Decreto nº 5.626/2005 trata o ensino e o uso da Libras.</p>
-          <a href="/chat/#exemplo=research">Experimentar este exemplo <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </section>
-    <section class="shell audience" aria-labelledby="audience-title" data-reveal>
-      <figure class="audience-photo"><img src="/src/assets/chatdeaf-comunidade.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mulher usando um notebook em uma mesa de estudos iluminada pela janela."></figure>
-      <div class="audience-copy">
-        <p class="section-label">PARA A COMUNIDADE SURDA</p>
-        <h2 id="audience-title">A conversa começa com as suas palavras.</h2>
-        <p>Se Libras é sua primeira língua e você usa português escrito no dia a dia, pode pedir uma explicação mais simples, revisar um texto ou conferir como uma expressão é usada.</p>
-      <ul class="audience-list">
-        <li><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg><strong>Entenda no seu ritmo</strong><span>Peça uma explicação mais curta ou um exemplo de outra situação.</span></li>
-        <li><svg aria-hidden="true" class="lucide lucide-sliders-horizontal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /> </svg><strong>Escolha o tom</strong><span>Peça uma versão informal para um recado ou mais formal para um e-mail.</span></li>
-        <li><svg aria-hidden="true" class="lucide lucide-messages-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg><strong>Siga na mesma conversa</strong><span>Peça ajustes ou tire dúvidas sobre a resposta que acabou de receber.</span></li>
-      </ul>
-      </div>
-    </section>
-    <section class="faq-wrap" id="duvidas" aria-labelledby="faq-title">
-      <div class="shell faq">
-        <div><p class="section-label">DÚVIDAS</p><h2 id="faq-title">Perguntas frequentes</h2></div>
-        <div class="questions">
-          <details><summary>Para quem é o ChatDeaf?</summary><p>O ChatDeaf foi pensado para a comunidade surda brasileira, incluindo pessoas que têm Libras como primeira língua e usam o português escrito no dia a dia.</p></details>
-          <details><summary>Preciso escrever em português formal?</summary><p>Você pode escrever do seu jeito. Se quiser, peça ajuda para deixar uma mensagem mais clara, mudar o tom ou entender uma expressão.</p></details>
-          <details><summary>O ChatDeaf traduz Libras em vídeo?</summary><p>A experiência é centrada em conversas por texto em português. Você pode usar o chat para escrever, tirar dúvidas e estudar.</p></details>
-          <details><summary>Posso experimentar antes do lançamento?</summary><p>Sim. Use o botão “Experimentar o chat” para abrir a versão atual e enviar uma mensagem.</p></details>
-          <details><summary>Posso usar pelo celular?</summary><p>Sim. Abra o ChatDeaf no navegador do celular para escrever e conversar.</p></details>
-          <details><summary>Devo conferir as respostas da IA?</summary><p>Sim. Revise o texto antes de enviar e confirme informações importantes nas fontes originais. A IA pode cometer erros.</p></details>
-          <details><summary>Quando é o lançamento?</summary><p>O lançamento está marcado para <time datetime="2027-01-11">11 de janeiro de 2027</time>, no horário de Brasília.</p></details>
-        </div>
-      </div>
-    </section>
-    <section class="shell final-cta" data-reveal>
-      <div><p class="section-label" data-cta-label>LANÇAMENTO EM 11 DE JANEIRO</p><h2>Vamos conversar?</h2><p>Comece com uma pergunta, uma mensagem para revisar ou um tema de estudo.</p></div>
-      <a class="button primary" href="/chat/" data-chat-link>Experimentar o chat <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-    </section>
+    <div class="brand" aria-label="ChatDeaf.ia" role="img">
+      <svg viewBox="0 0 132 122" aria-hidden="true">
+        <rect width="132" height="122" rx="33" fill="currentColor"/>
+        <g fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M72 66C68 64 56 53 51 46C40 29 62 15 72 32C82 15 105 30 93 46C88 53 77 64 72 66Z"/>
+          <path d="M84 75L101 65C108 61 114 68 109 73L80 94Q73 100 64 98L46 94Q40 92 35 95L23 101Q19 103 19 99V83Q19 79 23 77L36 70Q44 66 51 68L64 72Q68 73 77 73C87 73 87 84 77 84Q67 85 58 83"/>
+        </g>
+      </svg>
+      <span>ChatDeaf<span>.ia</span></span>
+    </div>
+
+    <p class="date"><time datetime="2027-01-11T00:00:00-03:00">11 de janeiro de 2027</time></p>
+    <h1>O <span>ChatDeaf</span> vem aí.</h1>
+    <p class="intro">Um assistente de IA pensado para a comunidade surda brasileira.</p>
+
+    <div class="timer" role="timer" aria-label="Tempo até a meia-noite de Brasília">
+      <div><strong>–</strong> Dias</div>
+      <div><strong>–</strong> Horas</div>
+      <div><strong>–</strong> Minutos</div>
+      <div><strong>–</strong> Segundos</div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="calendar" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="18" rx="3"/>
+          <path d="M7 1.5V6M17 1.5V6M2 10H22M12 14V18M10 16H14"/>
+        </svg>
+        Adicionar ao calendário
+      </button>
+      <a class="primary" id="open-chat" href="/chat/" hidden>Abrir o chat</a>
+      <button id="share" aria-label="Compartilhar" title="Compartilhar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="M7.7 10.5 15.3 6.5M7.7 13.5 15.3 17.5"/>
+        </svg>
+      </button>
+    </div>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"><svg class="lucide lucide-hand-heart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /> <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /> <path d="m2 15 6 6" /> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /> </svg></span>ChatDeaf<span>.ia</span></a><span>Seu jeito de conversar.</span></div></footer>
-  <script type="module" src="/src/landing.js"></script>
+  <dialog id="calendar-options" aria-labelledby="calendar-title">
+    <form method="dialog"><button aria-label="Fechar">×</button></form>
+    <h2 id="calendar-title">Lançamento do ChatDeaf.ia</h2>
+    <p>11 de janeiro de 2027, às 00h (Brasília)</p>
+    <a id="google" target="_blank" rel="noopener noreferrer">Abrir no Google Agenda</a>
+    <a id="ics" download="ChatDeaf.ics">Baixar para Apple, Outlook e outros (.ics)</a>
+  </dialog>
+  <dialog id="share-options" aria-labelledby="share-title">
+    <form method="dialog"><button aria-label="Fechar">×</button></form>
+    <h2 id="share-title">Compartilhar o ChatDeaf.ia</h2>
+    <label for="link">Copie o link para compartilhar</label>
+    <input id="link" readonly>
+  </dialog>
+  <p role="status"></p>
 </body>
 </html>
