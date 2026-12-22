@@ -220,24 +220,6 @@ dialog a:hover { background: #e5efff; }
   width: 100%;
   height: 74%;
 }
-#motion {
-  position: absolute;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: max(14px, env(safe-area-inset-bottom));
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid #ffffffbd;
-  color: #063378;
-  background: #ffffffa8;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 3px 16px #0c47bf2b;
-}
-#motion svg { width: 20px; }
-#motion:hover { background: white; }
-#motion:not(.paused) .play, #motion.paused .pause { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .actions .primary {
     background: linear-gradient(110deg, #0026fa 20%, #105cff 50%, #0520eb 80%);

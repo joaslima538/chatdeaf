@@ -1,6 +1,5 @@
 const canvas = document.querySelector('.waves canvas');
 const ctx = canvas.getContext('2d');
-const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const width = 1600;
 const height = 740;
@@ -168,17 +167,13 @@ function paint() {
   });
 }
 
-let frame;
 let last = 0;
 let sampledFrames = 0;
 let sampleTime = 0;
-let paused = reduced.matches;
 
 function animate(now) {
-  if (last && now - last < 15) {
-    frame = requestAnimationFrame(animate);
-    return;
-  }
+  requestAnimationFrame(animate);
+  if (last && now - last < 15) return;
   const dt = last ? Math.min(.1, (now - last) / 1000) : 0;
   last = now;
   // Reduce thread density on slower devices without changing wave speed.
@@ -186,21 +181,10 @@ function animate(now) {
     sampleTime += dt;
     if (++sampledFrames === 45 && sampleTime > 1.65) detail = .60;
   }
-  time += dt;
+  time += dt * (reduced.matches ? .35 : 1);
   pointer += (target - pointer) * (1 - Math.exp(-dt * 5));
   energy *= Math.exp(-dt * 1.6);
   paint();
-  frame = requestAnimationFrame(animate);
-}
-
-function syncMotion() {
-  cancelAnimationFrame(frame);
-  last = 0;
-  motion.hidden = false;
-  motion.classList.toggle('paused', paused);
-  motion.title = paused ? 'Animar ondas' : 'Pausar animação';
-  motion.setAttribute('aria-label', motion.title);
-  if (!paused && !document.hidden) frame = requestAnimationFrame(animate);
 }
 
 function resize() {
@@ -212,19 +196,14 @@ function resize() {
   paint();
 }
 
-motion.addEventListener('click', () => {
-  paused = !paused;
-  syncMotion();
-});
-reduced.addEventListener('change', () => {
-  paused = reduced.matches;
-  syncMotion();
-});
-document.addEventListener('visibilitychange', syncMotion);
 window.addEventListener('pointermove', event => {
-  if (paused) return;
+  if (reduced.matches) return;
   target = event.clientX / innerWidth;
   energy = Math.min(1, energy + .09);
 }, { passive: true });
-new ResizeObserver(resize).observe(canvas);
-syncMotion();
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+else {
+  resize();
+  window.addEventListener('resize', resize);
+}
+requestAnimationFrame(animate);
